@@ -1,0 +1,56 @@
+/* ── StaggerButton ─────────────────────────────────────── */
+
+.sb-btn {
+  position: relative;
+  overflow: hidden; /* clips both rows */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* All visual styles (bg, padding, font, border, etc.)
+     come from the parent class passed via className prop */
+}
+
+/* Shared row styles */
+.sb-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* ── VISIBLE ROW ── at rest: centered in button */
+.sb-visible {
+  position: relative; /* in normal flow — defines button height */
+}
+
+/* ── HIDDEN ROW ── at rest: sits BELOW the button, out of sight */
+.sb-hidden {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── CHARS ─────────────────────────────────────────────── */
+.sb-char {
+  display: inline-block;
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  /* Stagger delay per character using CSS var --i */
+  transition-delay: calc(var(--i, 0) * 0.022s);
+}
+
+/* Hidden row chars: start below the button */
+.sb-hidden .sb-char {
+  transform: translateY(200%);
+}
+
+/* ── HOVER ─────────────────────────────────────────────── */
+
+/* Visible chars exit UPWARD */
+.sb-btn:hover .sb-visible .sb-char {
+  transform: translateY(-200%);
+}
+
+/* Hidden chars enter from BELOW → slide up to center */
+.sb-btn:hover .sb-hidden .sb-char {
+  transform: translateY(0%);
+}

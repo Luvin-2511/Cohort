@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name:  sandbox-deployment
+  labels:
+    app:  sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+        app:  sandbox
+  template:
+    metadata:
+      labels:
+        app:  sandbox
+    spec:
+      serviceAccountName: resource-manager
+      containers:
+      - image:  sandbox
+        name:  sandbox
+        imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+        livenessProbe:
+          httpGet:
+            path: /api/sandbox/healthz
+            port: 3000
+          initialDelaySeconds: 90
+          timeoutSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/sandbox/healthz
+            port: 3000
+          initialDelaySeconds: 30
+          timeoutSeconds: 10   
+        env:
+          - name: REDIS_URI
+            valueFrom:
+              secretKeyRef:
+                name: database
+                key: REDIS_URI
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: jwt
+                key: JWT_SECRET
+          - name: SANDBOX_MONGO_URI
+            valueFrom:
+              secretKeyRef:
+                name: database
+                key: SANDBOX
+        ports:
+        - containerPort:  3000
+          name:  http

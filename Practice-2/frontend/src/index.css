@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Authentic VS Code Dark Theme Colors */
+  --vsc-menu-bg:        #1f1f1f; /* Top menu bar */
+  --vsc-activity-bg:    #181818; /* Activity bar (left icon bar) */
+  --vsc-sidebar-bg:     #181818; /* Explorer sidebar */
+  --vsc-editor-bg:      #1e1e1e; /* Editor canvas */
+  --vsc-tab-bar-bg:     #252526; /* Tab bar background */
+  --vsc-tab-active-bg:  #1e1e1e; /* Active editor tab background */
+  --vsc-tab-inactive-bg:#2d2d2d; /* Inactive editor tab background */
+  --vsc-panel-bg:       #181818; /* Bottom panel background */
+  --vsc-statusbar-bg:   #007acc; /* Status bar blue accent */
+  --vsc-statusbar-dark: #181818;
+
+  /* Inputs & Selectors */
+  --vsc-input-bg:       #252526;
+  --vsc-input-border:   #3c3c3c;
+  --vsc-input-focus:    #007fd4;
+  --vsc-hover-bg:       #2a2d2e;
+  --vsc-active-bg:      #37373d;
+
+  /* Borders & Lines */
+  --b0: #2b2b2b; /* Panel borders */
+  --b1: #333333; /* Soft dividers */
+  --b2: #454545; /* Focus / Active borders */
+
+  /* Text Colors */
+  --t0: #cccccc; /* Primary VS Code text */
+  --t1: #969696; /* Muted text */
+  --t2: #6e6e6e; /* Disabled text */
+  --t3: #505050; /* Hints & icons */
+
+  /* Syntax Highlighting & Semantic Colors */
+  --vsc-blue:    #3794ff;
+  --vsc-cyan:    #4ec9b0;
+  --vsc-yellow:  #dcdcaa;
+  --vsc-orange:  #ce9178;
+  --vsc-magenta: #c586c0;
+  --vsc-green:   #73c991;
+  --vsc-red:     #f14c4c;
+  --vsc-badge:   #007acc;
+
+  /* Legacy variable mappings for compatibility */
+  --bg0: var(--vsc-editor-bg);
+  --bg1: var(--vsc-sidebar-bg);
+  --bg2: var(--vsc-tab-bar-bg);
+  --bg3: var(--vsc-input-bg);
+  --bg4: var(--vsc-active-bg);
+  --accent: var(--vsc-blue);
+  --accent2: #60a5fa;
+  --accent3: #93c5fd;
+
+  /* Fonts */
+  --font-ui:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+
+  /* Radii */
+  --r2: 2px; --r4: 4px; --r6: 6px;
+}
+
+html, body { height: 100%; width: 100%; }
+#root { min-height: 100%; width: 100%; }
+body {
+  font-family: var(--font-ui);
+  background: var(--vsc-editor-bg);
+  color: var(--t0);
+  -webkit-font-smoothing: antialiased;
+  font-size: 13px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(121, 121, 121, 0.4); }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 100, 100, 0.7); }
+
+
